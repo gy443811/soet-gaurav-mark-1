@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ course.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero hero">
+  <div class="shell">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a> / <a href="{% url 'academics' %}">Academics</a> /
+      <span class="current">{{ course.name }}</span>
+    </div>
+    <h1>{{ course.name }}</h1>
+    <p class="lede" style="font-style:normal;">{{ course.full_name }}{% if course.code %} &nbsp;·&nbsp; Branch Code {{ course.code }}{% endif %}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    {% if course.description %}<p style="max-width:720px;">{{ course.description }}</p>{% endif %}
+
+    <h2>Subjects by Semester</h2>
+    <span class="heading-rule"></span>
+
+    {% regroup subjects by semester as semester_list %}
+    {% for sem in semester_list %}
+      <h3 style="margin-top:28px;">Semester {{ sem.grouper }}</h3>
+      {% for subject in sem.list %}
+        <a href="{% url 'subject_detail' course.slug subject.slug %}" style="display:block;">
+          <div class="subject-row">
+            <div>
+              <strong>{{ subject.name }}</strong>
+              {% if subject.code %}<span class="subject-code"> — {{ subject.code }}</span>{% endif %}
+            </div>
+            <span class="btn btn-ghost" style="pointer-events:none;">Notes, Syllabus &amp; PYQs →</span>
+          </div>
+        </a>
+      {% endfor %}
+    {% empty %}
+      <div class="placeholder-card">
+        <div class="icon">📚</div>
+        <h3>Subjects coming soon</h3>
+        <p>Add subjects for {{ course.name }} from the admin panel.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

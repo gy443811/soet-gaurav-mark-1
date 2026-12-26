@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Committees{% endblock %}
+
+{% block content %}
+
+<section class="page-hero hero">
+  <div class="shell">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / <span class="current">Committees</span></div>
+    <h1>Committees &amp; Teams</h1>
+    <p class="lede">Ensuring Governance, Discipline and Innovation through Dedicated Committees.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <span class="eyebrow">GOVERNANCE &amp; COORDINATION</span>
+    <h2>Committees &amp; Teams</h2>
+    <span class="heading-rule"></span>
+    <p style="max-width:720px;">Explore the various committees and teams of the {{ site.school_name }}
+      that support academic excellence, student welfare, discipline and innovation.</p>
+
+    {% if committees %}
+      <div class="committee-layout">
+        <div class="committee-tabs">
+          {% for c in committees %}
+            <div class="committee-tab {% if forloop.first %}active{% endif %}" data-committee-tab="{{ c.slug }}">
+              <span>{{ c.name }}</span><span>›</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div>
+          {% for c in committees %}
+            <div class="committee-panel {% if forloop.first %}active{% endif %}" data-committee-panel="{{ c.slug }}">
+              <h3>{{ c.name }}</h3>
+              <span class="heading-rule"></span>
+              <h4 style="font-family:var(--sans);font-size:.95rem;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-soft);">Purpose &amp; Responsibilities</h4>
+              <p>{{ c.purpose|default:"Details will be updated soon." }}</p>
+
+              <h4 style="margin-top:24px;">Approved Members</h4>
+              {% for m in c.members.all %}
+                <div class="member-row">
+                  <div class="member-left">
+                    <span class="member-avatar">👤</span>
+                    <div>
+                      <strong>{{ m.name }}</strong>
+                      <div class="notice-meta">{{ m.designation|default:"To be updated" }}</div>
+                    </div>
+                  </div>
+                  <span class="badge {% if m.role == 'coordinator' %}badge-navy{% else %}badge-gold{% endif %}">
+                    {{ m.get_role_display }}
+                  </span>
+                </div>
+              {% empty %}
+                <p class="notice-meta">Members will be added soon.</p>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <div class="placeholder-card">
+        <div class="icon">🏛️</div>
+        <h3>Committees coming soon</h3>
+        <p>Create committees and add members from the admin panel.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

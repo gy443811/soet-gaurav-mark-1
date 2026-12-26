@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<section class="page-hero hero">
+  <div class="shell">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / <span class="current">About</span></div>
+    <h1>About the Department</h1>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="shell">
+    <span class="eyebrow">OVERVIEW</span>
+    <h2>About the Department</h2>
+    <span class="heading-rule"></span>
+    <p style="max-width:800px;">{{ site.about_full_text }}</p>
+  </div>
+</section>
+
+<section class="section section-alt" id="vision-mission">
+  <div class="shell grid grid-2">
+    <div class="card vm-card">
+      <h3>Vision</h3>
+      <span class="heading-rule"></span>
+      <p>{{ site.vision_text|default:"To be added by the department." }}</p>
+    </div>
+    <div class="card vm-card">
+      <h3>Mission</h3>
+      <span class="heading-rule"></span>
+      <p>{{ site.mission_text|default:"To be added by the department." }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="labs">
+  <div class="shell">
+    <span class="eyebrow">FACILITIES</span>
+    <h2>Labs and Infrastructure</h2>
+    <span class="heading-rule"></span>
+    <p>State-of-the-art facilities equipped for hands-on learning and practical training.</p>
+
+    {% if lab_albums %}
+      {% for album in lab_albums %}
+        {% if forloop.first %}
+        <div class="carousel" data-carousel>
+          <div class="carousel-track">
+            {% for item in album.items.all %}
+              <div class="carousel-slide {% if forloop.first %}active{% endif %}">
+                {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.caption }}">{% endif %}
+                <div class="carousel-caption">
+                  <h4>{{ item.caption|default:album.title }}</h4>
+                  <p>{{ album.description }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <button class="carousel-arrow prev" aria-label="Previous">‹</button>
+          <button class="carousel-arrow next" aria-label="Next">›</button>
+        </div>
+        <div class="carousel-thumbs">
+          {% for item in album.items.all %}
+            <button class="{% if forloop.first %}active{% endif %}">
+              {% if item.image %}<img src="{{ item.image.url }}" alt="">{% endif %}
+            </button>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <div class="placeholder-card">
+        <div class="icon">🧪</div>
+        <h3>Lab photos coming soon</h3>
+        <p>Add lab albums and photos from the admin panel to populate this carousel.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-alt" id="research">
+  <div class="shell">
+    <span class="eyebrow">OUTCOMES</span>
+    <h2>Research and Achievements</h2>
+    <span class="heading-rule"></span>
+    {% if has_research_content %}
+      <div class="card">{{ site.research_achievements_text|linebreaks }}</div>
+    {% else %}
+      <div class="placeholder-card">
+        <div class="icon">🏆</div>
+        <h3>Research &amp; Achievements Section</h3>
+        <p>This section is currently being updated with faculty publications, ongoing research projects,
+          grants, patents, and student awards. Check back soon.</p>
+        <span class="badge badge-gold">Coming Soon</span>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

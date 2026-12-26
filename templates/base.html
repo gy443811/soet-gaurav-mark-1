@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ site.school_name }}{% endblock %} — {{ site.university_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="{% url 'home' %}" class="brand">
+      {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.university_name }} crest" class="brand-logo">{% endif %}
+      <span class="brand-text">
+        <span class="brand-university">{{ site.university_name }}</span>
+        <span class="brand-school">{{ site.school_name }}</span>
+      </span>
+    </a>
+    <div class="powered-by">
+      <span>{{ site.powered_by_text }}</span>
+      {% if site.powered_by_logo %}<img src="{{ site.powered_by_logo.url }}" alt="{{ site.powered_by_name }}" class="powered-logo">{% endif %}
+      <strong>{{ site.powered_by_name }}</strong>
+    </div>
+  </div>
+
+  <nav class="site-nav">
+    <div class="shell nav-inner">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-list" id="navList">
+        <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+
+        <li class="has-dropdown">
+          <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About <span class="caret">▾</span></a>
+          <ul class="dropdown">
+            <li><a href="{% url 'about' %}">Overview</a></li>
+            <li><a href="{% url 'about' %}#vision-mission">Vision &amp; Mission</a></li>
+            <li><a href="{% url 'about' %}#labs">Labs &amp; Infrastructure</a></li>
+            <li><a href="{% url 'about' %}#research">Research &amp; Achievements</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <a href="{% url 'academics' %}" class="{% if request.resolver_match.url_name in 'academics,course_detail,subject_detail' %}active{% endif %}">Academics <span class="caret">▾</span></a>
+          <ul class="dropdown">
+            {% for c in nav_courses %}
+              <li><a href="{% url 'course_detail' c.slug %}">{{ c.name }}</a></li>
+            {% empty %}
+              <li><a href="{% url 'academics' %}">All Programmes</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <a href="{% url 'people' %}" class="{% if request.resolver_match.url_name == 'people' %}active{% endif %}">People <span class="caret">▾</span></a>
+          <ul class="dropdown">
+            <li><a href="{% url 'people' %}#leadership">Dean &amp; HOD</a></li>
+            <li><a href="{% url 'people' %}#faculty">Faculty Directory</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <a href="{% url 'news' %}" class="{% if request.resolver_match.url_name == 'news' %}active{% endif %}">News &amp; Events <span class="caret">▾</span></a>
+          <ul class="dropdown">
+            <li><a href="{% url 'news' %}#notices">Official Notices</a></li>
+            <li><a href="{% url 'news' %}#events">Upcoming Events</a></li>
+            <li><a href="{% url 'news' %}#gallery">Event Gallery</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <a href="{% url 'committees' %}" class="{% if request.resolver_match.url_name == 'committees' %}active{% endif %}">Committees <span class="caret">▾</span></a>
+          <ul class="dropdown">
+            {% for c in nav_committees %}
+              <li><a href="{% url 'committees' %}?c={{ c.slug }}">{{ c.name }}</a></li>
+            {% empty %}
+              <li><a href="{% url 'committees' %}">All Committees</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-col">
+      <h3>{{ site.university_name }}</h3>
+      <p class="footer-school">{{ site.school_name }}</p>
+      <p class="footer-tagline">{{ site.tagline }}</p>
+      <p class="footer-powered">
+        {{ site.powered_by_text }}
+        {% if site.powered_by_logo %}<img src="{{ site.powered_by_logo.url }}" alt="" class="powered-logo small">{% endif %}
+        <strong>{{ site.powered_by_name }}</strong>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'about' %}">About SOET</a></li>
+        <li><a href="{% url 'academics' %}">Academics &amp; Programmes</a></li>
+        <li><a href="{% url 'people' %}">Faculty &amp; Staff Directory</a></li>
+        <li><a href="{% url 'news' %}">News &amp; Announcements</a></li>
+        <li><a href="{% url 'committees' %}">Committees &amp; Clubs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-contact">
+        <li>📍 {{ site.address }}</li>
+        <li>📞 {{ site.phone_primary }}{% if site.phone_secondary %}, {{ site.phone_secondary }}{% endif %}</li>
+        <li>✉️ <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="shell">
+      © {% now "Y" %} {{ site.university_name }}. All rights reserved. | {{ site.footer_note }}
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

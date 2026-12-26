@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}People{% endblock %}
+
+{% block content %}
+
+<section class="page-hero hero">
+  <div class="shell">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / <span class="current">People</span></div>
+    <h1>Dean, HOD &amp; Faculty</h1>
+  </div>
+</section>
+
+<section class="section" id="leadership">
+  <div class="shell">
+    <span class="eyebrow">SCHOOL LEADERSHIP</span>
+    <h2>Leadership</h2>
+    <span class="heading-rule"></span>
+
+    {% if dean %}
+      <div class="leader-card">
+        {% if dean.photo %}<img src="{{ dean.photo.url }}" alt="{{ dean.name }}">{% endif %}
+        <div>
+          <h3>{{ dean.name }}</h3>
+          <p class="dean-role">{{ dean.designation }}</p>
+          <p>{{ dean.bio|default:"Details will be added soon." }}</p>
+          {% if dean.linkedin_url %}<a href="{{ dean.linkedin_url }}" target="_blank" rel="noopener" class="btn btn-ghost">View Profile →</a>{% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if hod %}
+      <div class="leader-card alt">
+        {% if hod.photo %}<img src="{{ hod.photo.url }}" alt="{{ hod.name }}">{% endif %}
+        <div>
+          <span class="eyebrow">DEPARTMENT HEAD</span>
+          <h3>{{ hod.name }}</h3>
+          <p class="dean-role">{{ hod.designation }}</p>
+          <p>{{ hod.bio|default:"Details will be added soon." }}</p>
+          {% if hod.linkedin_url %}<a href="{{ hod.linkedin_url }}" target="_blank" rel="noopener" class="btn btn-ghost">View Profile →</a>{% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-alt" id="faculty">
+  <div class="shell">
+    <span class="eyebrow">FACULTY &amp; COORDINATORS</span>
+    <h2>Faculty Directory</h2>
+    <span class="heading-rule"></span>
+
+    <div class="faculty-controls">
+      <input type="text" id="facultySearch" placeholder="Search faculty by name, designation...">
+      <select id="facultySpec">
+        <option value="">All Specializations</option>
+        {% for s in specializations %}
+          <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="grid grid-4">
+      {% for f in faculty %}
+        <div class="faculty-card" data-faculty-card
+             data-name="{{ f.name }}" data-designation="{{ f.designation }}" data-spec="{{ f.specialization }}">
+          {% if f.photo %}<img src="{{ f.photo.url }}" alt="{{ f.name }}">{% endif %}
+          <h4>{{ f.name }}</h4>
+          <p class="role">{{ f.designation }}</p>
+          {% if f.specialization %}<p class="spec">{{ f.specialization }}</p>{% endif %}
+          {% if f.linkedin_url %}<a href="{{ f.linkedin_url }}" target="_blank" rel="noopener" style="font-size:.82rem;color:var(--navy);font-weight:600;">LinkedIn →</a>{% endif %}
+        </div>
+      {% empty %}
+        <div class="placeholder-card">
+          <div class="icon">🧑‍🏫</div>
+          <h3>Faculty directory is empty</h3>
+          <p>Add faculty members from the admin panel to populate this grid.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

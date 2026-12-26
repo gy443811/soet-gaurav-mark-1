@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero hero">
+  <div class="shell">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a> / <a href="{% url 'academics' %}">Academics</a> /
+      <a href="{% url 'course_detail' course.slug %}">{{ course.name }}</a> /
+      <span class="current">{{ subject.name }}</span>
+    </div>
+    <h1>{{ subject.name }}</h1>
+    <p class="lede" style="font-style:normal;">Semester {{ subject.semester }}{% if subject.code %} &nbsp;·&nbsp; {{ subject.code }}{% endif %}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <div class="material-list">
+      <div class="material-group">
+        <h4>📝 Notes</h4>
+        {% for m in grouped.notes %}
+          <div class="material-file">
+            <span>{{ m.title }}</span>
+            <a href="{{ m.file.url }}" class="btn btn-ghost" download>Download</a>
+          </div>
+        {% empty %}
+          <p class="notice-meta">Not uploaded yet.</p>
+        {% endfor %}
+      </div>
+      <div class="material-group">
+        <h4>📘 Syllabus</h4>
+        {% for m in grouped.syllabus %}
+          <div class="material-file">
+            <span>{{ m.title }}</span>
+            <a href="{{ m.file.url }}" class="btn btn-ghost" download>Download</a>
+          </div>
+        {% empty %}
+          <p class="notice-meta">Not uploaded yet.</p>
+        {% endfor %}
+      </div>
+      <div class="material-group">
+        <h4>🗂️ Previous Year Papers</h4>
+        {% for m in grouped.pyq %}
+          <div class="material-file">
+            <span>{{ m.title }}</span>
+            <a href="{{ m.file.url }}" class="btn btn-ghost" download>Download</a>
+          </div>
+        {% empty %}
+          <p class="notice-meta">Not uploaded yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

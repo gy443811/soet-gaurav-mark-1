@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Academics{% endblock %}
+
+{% block content %}
+
+<section class="page-hero hero">
+  <div class="shell">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / <span class="current">Academics</span></div>
+    <h1>Engineering &amp; Technology Programmes</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell">
+    <p style="max-width:720px;">Select a programme below to view course details, syllabus, semester-wise
+      notes, and previous year question papers.</p>
+
+    <div class="grid grid-3" style="margin-top:28px;">
+      {% for course in courses %}
+        <div class="course-card">
+          <div class="badge-row">
+            <span class="badge badge-navy">{{ course.degree_type }}</span>
+            <span class="badge badge-gold">{{ course.duration_semesters }} Semesters</span>
+          </div>
+          <h3>{{ course.name }}</h3>
+          <p>{{ course.full_name }}</p>
+          <a href="{% url 'course_detail' course.slug %}" class="btn btn-gold">Explore Course →</a>
+        </div>
+      {% empty %}
+        <div class="placeholder-card">
+          <div class="icon">🎓</div>
+          <h3>No programmes added yet</h3>
+          <p>Add courses from the admin panel to list them here.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

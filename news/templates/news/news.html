@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}News & Events{% endblock %}
+
+{% block content %}
+
+<section class="page-hero hero">
+  <div class="shell">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / <span class="current">News &amp; Events</span></div>
+    <h1>News &amp; Events</h1>
+    <p class="lede">Stay updated with official notices, upcoming activities, and memorable moments
+      from the {{ site.school_name }}.</p>
+  </div>
+</section>
+
+<section class="section" id="notices">
+  <div class="shell">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2>Official Notices</h2>
+        <span class="heading-rule"></span>
+      </div>
+      <p class="notice-meta">Download official circulars, examination schedules and important announcements in PDF format.</p>
+    </div>
+
+    {% for n in notices %}
+      <div class="notice-row">
+        <div class="notice-icon">📅</div>
+        <div class="info">
+          <h4>{{ n.title }}</h4>
+          <div class="notice-meta">{{ n.date|date:"d M Y" }} &nbsp;|&nbsp; {{ n.issued_by }}</div>
+        </div>
+        <span class="tag">Notice</span>
+        {% if n.pdf %}
+          <a href="{{ n.pdf.url }}" class="btn btn-ghost" download>⬇ Download PDF</a>
+        {% elif n.image %}
+          <a href="{{ n.image.url }}" class="btn btn-ghost" download>⬇ Download</a>
+        {% endif %}
+      </div>
+    {% empty %}
+      <div class="placeholder-card">
+        <div class="icon">📭</div>
+        <h3>No notices yet</h3>
+        <p>Notices added from the admin panel will appear here.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-alt" id="events">
+  <div class="shell">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2>Upcoming Events</h2>
+        <span class="heading-rule"></span>
+      </div>
+      <p class="notice-meta">Mark your calendars for workshops, lectures, fests and competitions.</p>
+    </div>
+
+    <div class="grid grid-3">
+      {% for e in events %}
+        <div class="event-card">
+          {% if e.image %}<img src="{{ e.image.url }}" alt="{{ e.title }}">{% endif %}
+          <div class="event-body">
+            <div class="event-date">
+              <span class="d">{{ e.date|date:"d" }}</span>
+              <span class="my">{{ e.date|date:"M Y" }}</span>
+            </div>
+            <h4>{{ e.title }}</h4>
+            {% if e.category %}<p class="event-meta">{{ e.category }}</p>{% endif %}
+            {% if e.location %}<p class="event-meta">📍 {{ e.location }}</p>{% endif %}
+            {% if e.time_label %}<p class="event-meta">🕐 {{ e.time_label }}</p>{% endif %}
+          </div>
+        </div>
+      {% empty %}
+        <div class="placeholder-card">
+          <div class="icon">🗓️</div>
+          <h3>No upcoming events</h3>
+          <p>Events added from the admin panel will appear here.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if site.academic_calendar_pdf %}
+      <div class="cta-strip" style="margin-top:28px;">
+        <div>
+          <h3 style="margin-bottom:4px;">Never miss an update from SOET</h3>
+          <p style="margin:0;">Follow our notice board and event calendar for the latest announcements.</p>
+        </div>
+        <a href="{{ site.academic_calendar_pdf.url }}" class="btn btn-ghost" download>Download Academic Calendar</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="shell">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2>Event Gallery</h2>
+        <span class="heading-rule"></span>
+      </div>
+      <p class="notice-meta">Glimpses of workshops, fests, lectures and celebrations at SOET.</p>
+    </div>
+
+    <div class="gallery-grid">
+      {% for album in albums %}
+        {% for item in album.items.all %}
+          {% if item.image %}
+            <div class="gallery-item" data-lightbox="{{ item.image.url }}">
+              <img src="{{ item.image.url }}" alt="{{ item.caption|default:album.title }}">
+              <div class="gallery-caption">
+                <h4>{{ album.title }}</h4>
+                <span>{{ item.caption|default:album.description }}</span>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% empty %}
+        <div class="placeholder-card">
+          <div class="icon">🖼️</div>
+          <h3>Gallery is empty</h3>
+          <p>Create albums and upload photos or videos from the admin panel.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox"><img src="" alt="Enlarged gallery photo"></div>
+
+{% endblock %}

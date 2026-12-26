@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<section class="hero" style="{% if site.hero_image %}background-image:linear-gradient(180deg, rgba(4,20,46,.75), rgba(4,20,46,.6)), url('{{ site.hero_image.url }}');{% endif %}">
+  <div class="shell hero-inner">
+    <h1>{{ site.hero_title }}</h1>
+    <p class="lede">{{ site.hero_subtitle }}</p>
+    <div class="hero-actions">
+      <a href="{% url 'academics' %}" class="btn btn-gold">Explore Academics</a>
+      <a href="{% url 'people' %}" class="btn btn-outline">Meet our Faculty</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="shell about-flex">
+    <div class="text">
+      <span class="eyebrow">WHO WE ARE</span>
+      <h2>About the Department</h2>
+      <span class="heading-rule"></span>
+      <p>{{ site.about_short_text }}</p>
+      <a href="{% url 'about' %}" class="btn btn-navy">Read more</a>
+    </div>
+    {% if site.about_image %}
+    <div class="media">
+      <img src="{{ site.about_image.url }}" alt="Students at {{ site.school_name }}">
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if dean %}
+<section class="section section-alt">
+  <div class="shell">
+    <span class="eyebrow">FROM THE LEADERSHIP</span>
+    <h2>Message from the Dean / HOD</h2>
+    <span class="heading-rule"></span>
+    <div class="dean-box card">
+      {% if dean.photo %}<img src="{{ dean.photo.url }}" alt="{{ dean.name }}" class="dean-photo">{% endif %}
+      <div>
+        <h3 style="margin-bottom:2px;">{{ dean.name }}</h3>
+        <p class="dean-role">{{ dean.designation }}</p>
+        {% if dean.message %}<p class="dean-quote">“{{ dean.message }}”</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="shell grid grid-2">
+    <div>
+      <h2>Latest Notices</h2>
+      <span class="heading-rule"></span>
+      {% for n in notices %}
+        <div class="notice-row">
+          <div class="notice-icon">📄</div>
+          <div class="info">
+            <h4>{{ n.title }}</h4>
+            <div class="notice-meta">{{ n.date|date:"d M Y" }} &nbsp;|&nbsp; {{ n.issued_by }}</div>
+          </div>
+          <span class="tag">Notice</span>
+        </div>
+      {% empty %}
+        <p class="notice-meta">No notices published yet.</p>
+      {% endfor %}
+      <a href="{% url 'news' %}#notices" class="btn btn-ghost">View all notices</a>
+    </div>
+    <div>
+      <h2>Upcoming Events</h2>
+      <span class="heading-rule"></span>
+      <div class="home-events">
+        {% for e in events %}
+          <div class="home-event">
+            <div class="date-chip">
+              <span class="d">{{ e.date|date:"d" }}</span>
+              <span class="my">{{ e.date|date:"M Y" }}</span>
+            </div>
+            <div>
+              <h4 style="margin-bottom:2px;">{{ e.title }}</h4>
+              <div class="event-meta">{{ e.category }}</div>
+              <div class="event-meta">{{ e.location }}{% if e.time_label %} — {{ e.time_label }}{% endif %}</div>
+            </div>
+          </div>
+        {% empty %}
+          <p class="notice-meta">No upcoming events yet.</p>
+        {% endfor %}
+      </div>
+      <a href="{% url 'news' %}#events" class="btn btn-ghost" style="margin-top:16px;">View all events</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="shell">
+    <span class="eyebrow">WHAT SETS US APART</span>
+    <h2>Department Highlights</h2>
+    <span class="heading-rule"></span>
+    <div class="grid grid-3">
+      {% for h in highlights %}
+        <div class="card">
+          {% if h.image %}<img src="{{ h.image.url }}" alt="{{ h.title }}" style="border-radius:8px;margin-bottom:14px;height:170px;object-fit:cover;width:100%;">{% endif %}
+          <h3>{{ h.title }}</h3>
+          <p>{{ h.description }}</p>
+        </div>
+      {% empty %}
+        <p class="notice-meta">Highlights will appear here once added from the admin panel.</p>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <a href="{% url 'news' %}#gallery" class="btn btn-ghost">Show more</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
